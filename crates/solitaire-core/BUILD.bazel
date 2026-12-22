@@ -1,0 +1,41 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_doc_test", "rust_library", "rust_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "solitaire_core",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "solitaire_core",
+    edition = "2024",
+    version = "0.1.0",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    deps = all_crate_deps(normal = True),
+)
+
+rust_test(
+    name = "solitaire_core_test",
+    crate = ":solitaire_core",
+    deps = all_crate_deps(normal_dev = True),
+)
+
+rust_doc_test(
+    name = "solitaire_core_doc_test",
+    crate = ":solitaire_core",
+    # rules_rust's rustdoc runner creates a symlink at test time, which Windows
+    # only allows with Developer Mode enabled. `cargo test` covers doc tests there.
+    target_compatible_with = select({
+        "@platforms//os:windows": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
+)
+
+rust_test(
+    name = "examples_test",
+    srcs = ["tests/examples.rs"],
+    compile_data = ["//examples:game_files"],
+    edition = "2024",
+    deps = [":solitaire_core"],
+)

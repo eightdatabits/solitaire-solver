@@ -1,0 +1,14 @@
+{
+  "stock": ["TD", "9D", "TC"],
+  "waste": ["TH", "QD", "TS"],
+  "foundations": ["9S", "8H", "9C", "8D"],
+  "tableau": [
+    { "down": ["QH"], "up": ["KD"] },
+    { "up": ["9H"] },
+    { "up": ["JD"] },
+    {},
+    { "down": ["JH"], "up": ["KH"] },
+    { "down": ["KS", "JS"], "up": ["QS"] },
+    { "down": ["KC", "QC"], "up": ["JC"] }
+  ]
+}

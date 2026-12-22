@@ -1,0 +1,33 @@
+"""Klondike solitaire: game model, TUI player and (eventually) solver."""
+
+module(
+    name = "solitaire_solver",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_rust", version = "0.76.2")
+
+# Rust toolchain. Keep in sync with `rust-toolchain.toml`.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.100.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+# Third-party crates, resolved from the Cargo workspace so Cargo and Bazel
+# always build against the same versions (`Cargo.lock` is the source of truth).
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//crates/solitaire-core:Cargo.toml",
+        "//crates/solitaire-tui:Cargo.toml",
+    ],
+)
+use_repo(crate, "crates")

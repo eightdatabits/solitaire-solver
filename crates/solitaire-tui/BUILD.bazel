@@ -1,0 +1,22 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_binary(
+    name = "solitaire",
+    srcs = glob(["src/**/*.rs"]),
+    edition = "2024",
+    version = "0.1.0",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(normal = True) + [
+        "//crates/solitaire-core:solitaire_core",
+    ],
+)
+
+rust_test(
+    name = "solitaire_test",
+    crate = ":solitaire",
+    deps = all_crate_deps(normal_dev = True),
+)
