@@ -1,0 +1,16 @@
+# Tests on Windows need runfiles; harmless elsewhere.
+common --enable_runfiles
+
+# Show test output on failure.
+test --test_output=errors
+
+# `bazel build --config=clippy //...` runs clippy over every Rust target.
+build:clippy --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
+build:clippy --output_groups=+clippy_checks
+
+# `bazel build --config=rustfmt //...` checks formatting.
+build:rustfmt --aspects=@rules_rust//rust:defs.bzl%rustfmt_aspect
+build:rustfmt --output_groups=+rustfmt_checks
+
+# Per-user settings (e.g. a short --output_user_root on Windows).
+try-import %workspace%/user.bazelrc
